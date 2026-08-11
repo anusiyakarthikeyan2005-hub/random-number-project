@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Random Number Guessing Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <div class="game-icon">
+            🎯
+        </div>
+
+        <h1>Guess The Number</h1>
+
+        <p class="subtitle">
+            Guess the secret number between
+            <strong>1 and 10</strong>
+        </p>
+
+        <div class="input-area">
+
+            <input
+                type="number"
+                id="guess"
+                placeholder="Enter your number"
+                min="1"
+                max="10"
+            >
+
+            <button onclick="check()">
+                Check Number
+            </button>
+
+            <button class="reset-btn" onclick="reset()">
+                Play Again
+            </button>
+
+        </div>
+
+        <div class="attempt-box">
+            <span>Attempts</span>
+
+            <div id="attempt">
+                0
+            </div>
+
+            <small>Maximum 5 attempts</small>
+        </div>
+
+        <div id="message"></div>
+
+    </div>
+
+
+    <script>
+
+        var randomnumber = Math.floor(Math.random() * 10) + 1;
+
+        let attempt = 0;
+
+
+        function check() {
+
+            if (attempt >= 5) {
+
+                alert("Game over! You lose. Play again.");
+
+                return;
+            }
+
+
+            let guessnumber =
+                Number(document.getElementById("guess").value);
+
+            let message =
+                document.getElementById("message");
+
+            let attempts =
+                document.getElementById("attempt");
+
+
+            if (!guessnumber) {
+
+                message.textContent =
+                    "Please enter a number.";
+
+                message.style.color = "#ff6b6b";
+
+                return;
+            }
+
+
+            attempt++;
+
+            attempts.textContent = attempt;
+
+
+            if (randomnumber === guessnumber) {
+
+                message.textContent =
+                    `🎉 Correct! The number was ${randomnumber}.`;
+
+                message.style.color = "#20bf6b";
+
+            }
+
+            else if (guessnumber < randomnumber) {
+
+                message.textContent =
+                    "⬆️ Too low! Try again.";
+
+                message.style.color = "#7b61ff";
+
+            }
+
+            else {
+
+                message.textContent =
+                    "⬇️ Too high! Try again.";
+
+                message.style.color = "#ff6b6b";
+            }
+
+
+            document.getElementById("guess").value = "";
+        }
+
+
+        function reset() {
+
+            randomnumber =
+                Math.floor(Math.random() * 10) + 1;
+
+            attempt = 0;
+
+            document.getElementById("message")
+                .textContent = "";
+
+            document.getElementById("attempt")
+                .textContent = "0";
+
+            document.getElementById("guess")
+                .value = "";
+        }
+
+    </script>
+
+</body>
+</html>
